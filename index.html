@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nivaran Philadelphia - Officer Desk</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #111; color: #eee; margin: 0; padding: 20px; }
+  h1 { color: #fff; font-size: 22px; }
+  h2 { color: #ccc; font-size: 14px; font-weight: normal; }
+  table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 13px; }
+  th, td { border: 1px solid #444; padding: 8px; text-align: left; }
+  th { background: #222; color: #fff; }
+  input, textarea { background: #222; color: #eee; border: 1px solid #555; padding: 6px; width: 100%; box-sizing: border-box; }
+  button { background: #fff; color: #111; border: none; padding: 10px 20px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+  .badge { padding: 2px 6px; border-radius: 3px; font-size: 11px; }
+  .accepted { background: #2a5; } .edited { background: #a80; } .rejected { background: #a33; }
+</style>
+</head>
+<body>
+<h1>Nivaran Philadelphia - Officer Desk</h1>
+<h2>Missed Follow-up Log - Pilot ZIP 19145 - Practice data only</h2>
+<table id="log">
+  <tr><th>Case ID</th><th>Date</th><th>Resident Label</th><th>What Was Missed</th><th>Earlier Notes</th><th>Draft Next Step</th><th>Officer Decision</th><th>Outcome</th></tr>
+  <tr><td>N-001</td><td>2026-12-30</td><td>Resident A</td><td>Missed check-in</td><td>Two prior missed calls</td><td>Call resident, verify address</td><td><span class="badge accepted">Accepted</span></td><td>Pending</td></tr>
+  <tr><td>N-002</td><td>2026-12-30</td><td>Resident B</td><td>Missed food box delivery</td><td>None</td><td>Escalate to FEEDS program</td><td><span class="badge edited">Edited</span></td><td>Pending</td></tr>
+  <tr><td>N-003</td><td>2026-12-30</td><td>Resident C</td><td>Missed appointment</td><td>One prior no-show</td><td>Reschedule, text reminder</td><td><span class="badge rejected">Rejected</span></td><td>Pending</td></tr>
+</table>
+<script>
+function addRow() {
+  var t = document.getElementById('log');
+  var r = t.insertRow(-1);
+  var cells = ['','','','','','','',''];
+  for (var i = 0; i < 8; i++) {
+    var c = r.insertCell(i);
+    var inp = document.createElement('input' in document ? 'input' : 'textarea');
+    c.appendChild(inp);
+  }
+}
+</script>
+<button onclick="addRow()">Add Row</button>
+</body>
+</html>
